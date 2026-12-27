@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kids Diana Show - 圣诞送礼大冒险（Santa Delivers Christmas Gifts）</title>
+  <style>
+    :root {
+      --red: #d32f2f;
+      --red-dark: #a61c1c;
+      --red-soft: #ffebee;
+      --green: #1b5e20;
+      --green-mid: #2e7d32;
+      --green-soft: #e8f5e9;
+      --gold: #f5a623;
+      --gold-bright: #ffd54f;
+      --gold-soft: #fff8e1;
+      --cream: #fffbf2;
+      --cream-card: #ffffff;
+      --ink: #2c1e16;
+      --ink-muted: #6b5344;
+      --border: #f0dfc4;
+      --shadow-sm: 0 4px 12px rgba(107, 62, 24, 0.08);
+      --shadow-md: 0 10px 26px rgba(107, 62, 24, 0.12);
+      --shadow-lg: 0 16px 36px rgba(166, 28, 28, 0.16);
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 213, 79, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(211, 47, 47, 0.10), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(46, 125, 50, 0.11), transparent 44%),
+        var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Gentle falling snow background */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snow-layer.paused {
+      display: none;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 4px rgba(180, 120, 80, 0.18);
+      user-select: none;
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowfall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(28px) rotate(180deg); opacity: 0; }
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px 64px;
+    }
+
+    /* Top Decorative Garland Header */
+    .hero-header {
+      background: linear-gradient(135deg, #c62828 0%, #e53935 55%, #b71c1c 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 213, 79, 0.72);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.14) 0 4px, transparent 5px),
+                        radial-gradient(circle at 82% 20%, rgba(255,213,79,0.22) 0 6px, transparent 7px),
+                        radial-gradient(circle at 65% 80%, rgba(255,255,255,0.12) 0 5px, transparent 6px);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff8e1, #ffe082);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      border: 2px solid #ffffff;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-text p {
+      margin: 4px 0 0;
+      font-size: clamp(0.86rem, 1.8vw, 1rem);
+      color: #fff3d1;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-toggle {
+      appearance: none;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+      min-height: 44px;
+    }
+
+    .pill-toggle:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .pill-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .pill-toggle.off {
+      background: rgba(0, 0, 0, 0.22);
+      opacity: 0.85;
+    }
+
+    /* Christmas Star Progress Bar */
+    .star-bar-wrap {
+      position: relative;
+      margin-top: 14px;
+      background: rgba(255, 251, 242, 0.96);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border: 2px solid var(--gold-bright);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .star-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--red-dark);
+      white-space: nowrap;
+    }
+
+    .star-track {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-width: 190px;
+    }
+
+    .star-slot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: #f5ecdc;
+      border: 2px solid #e6d6bc;
+      filter: grayscale(1);
+      opacity: 0.55;
+      transition: transform 0.3s cubic-bezier(.22,1.6,.36,1), filter 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+    }
+
+    .star-slot.lit {
+      background: linear-gradient(145deg, #fff59d, #ffb300);
+      border-color: #ef6c00;
+      filter: none;
+      opacity: 1;
+      transform: scale(1.1);
+      box-shadow: 0 3px 10px rgba(245, 166, 35, 0.55);
+      animation: starPop 0.45s ease;
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(0.6) rotate(-25deg); }
+      60% { transform: scale(1.32) rotate(10deg); }
+      100% { transform: scale(1.1) rotate(0deg); }
+    }
+
+    .star-score-pill {
+      background: var(--green);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .star-reset-btn {
+      appearance: none;
+      border: 1.5px solid #e0c9a6;
+      background: #fff8ea;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .star-reset-btn:hover {
+      background: #ffefd0;
+      color: var(--ink);
+    }
+
+    /* Main Navigation Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 3px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      min-height: 76px;
+    }
+
+    .tab-btn .tab-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .tab-btn .tab-title {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 900;
+    }
+
+    .tab-btn .tab-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(145deg, var(--green), var(--green-mid));
+      border-color: var(--gold-bright);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(27, 94, 32, 0.28);
+    }
+
+    .tab-btn.active .tab-sub {
+      color: #dcedc8;
+    }
+
+    /* Section Panels */
+    .panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--cream-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      font-weight: 900;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-hint {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      background: var(--gold-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #f7d98e;
+    }
+
+    /* Module 1: Video Sync Learning */
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #1b281c;
+      border: 4px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .yt-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red-dark);
+      text-decoration: none;
+      font-weight: 800;
+      border: 1.5px solid #f5b9b9;
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .scene-btn {
+      appearance: none;
+      border: 3px solid var(--border);
+      background: #fffcf5;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      min-height: 98px;
+    }
+
+    .scene-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .scene-btn.active {
+      background: linear-gradient(145deg, #fff3e0, #ffe0b2);
+      border-color: var(--red);
+      box-shadow: 0 8px 18px rgba(211, 47, 47, 0.18);
+    }
+
+    .scene-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .scene-emoji {
+      font-size: 28px;
+    }
+
+    .scene-time {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .scene-btn.active .scene-time {
+      background: var(--green);
+    }
+
+    .scene-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .scene-en {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .scene-phrases-box {
+      margin-top: 18px;
+      background: #fff9eb;
+      border: 2.5px dashed #efcc7f;
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .scene-phrases-title {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--red-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-phrase-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    /* Filter Pills (Module 2 & Game 1) */
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 2.5px solid var(--border);
+      background: #fffdf8;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--gold);
+    }
+
+    .filter-pill.active {
+      background: var(--red);
+      border-color: var(--red-dark);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(211, 47, 47, 0.24);
+    }
+
+    /* Bilingual Cards Grid (Module 2) */
+    .cards-group-label {
+      margin: 18px 0 12px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 2px solid #c8e6c9;
+    }
+
+    .cards-group-label.phrases-label {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border-color: #ffcdd2;
+    }
+
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bilingual-grid.phrase-grid {
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    }
+
+    .vocab-card {
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vocab-card.speaking {
+      border-color: var(--red);
+      background: linear-gradient(180deg, #fffdf6 0%, #fff1f1 100%);
+      transform: scale(1.02);
+      box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.16), var(--shadow-md);
+    }
+
+    .vocab-card.phrase-card {
+      align-items: stretch;
+      text-align: left;
+      padding: 16px;
+    }
+
+    .card-emoji-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff8e1, #ffecb3);
+      border: 2px solid #ffe082;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      flex-shrink: 0;
+    }
+
+    .phrase-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phrase-top .card-emoji-badge {
+      width: 54px;
+      height: 54px;
+      font-size: 30px;
+      border-radius: 16px;
+    }
+
+    /* Crisp IPA & Pinyin Ruby alignment */
+    .ruby-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .phrase-card .ruby-stack {
+      align-items: flex-start;
+    }
+
+    .ruby-stack .ipa-top {
+      font-size: 0.86rem;
+      color: #8a5a00;
+      font-weight: 700;
+      font-family: "Lucida Sans Unicode", "Segoe UI", system-ui, sans-serif;
+      background: #fff6dc;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .ruby-stack .en-main {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--red-dark);
+      line-height: 1.2;
+    }
+
+    .phrase-card .ruby-stack .en-main {
+      font-size: 1.14rem;
+    }
+
+    ruby.zh-ruby {
+      ruby-position: over;
+      ruby-align: center;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.85;
+    }
+
+    .phrase-card ruby.zh-ruby {
+      font-size: 1.08rem;
+    }
+
+    ruby.zh-ruby rt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #5c7a5f;
+      letter-spacing: 0.02em;
+    }
+
+    .zh-block {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: #f4faf4;
+      border: 1.5px solid #dcedc8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .phrase-card .zh-block {
+      align-items: flex-start;
+      padding: 7px 12px;
+    }
+
+    .pinyin-line {
+      font-size: 0.82rem;
+      color: #3c6e47;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .zh-line {
+      font-size: 1.16rem;
+      color: var(--green);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .card-audio-btns {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .spk-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .spk-btn:active {
+      transform: scale(0.95);
+    }
+
+    .spk-btn.en {
+      background: linear-gradient(145deg, #e53935, #c62828);
+      color: #fff;
+      box-shadow: 0 3px 0 #8e0000;
+    }
+
+    .spk-btn.zh {
+      background: linear-gradient(145deg, #43a047, #2e7d32);
+      color: #fff;
+      box-shadow: 0 3px 0 #1b5e20;
+    }
+
+    .spk-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Module 3: Games Switcher */
+    .game-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .game-tab {
+      appearance: none;
+      border: 3px solid var(--border);
+      background: #fffdf7;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 14px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+      min-height: 76px;
+      transition: all 0.15s ease;
+    }
+
+    .game-tab .g-icon {
+      font-size: 28px;
+    }
+
+    .game-tab .g-name {
+      font-size: 1rem;
+    }
+
+    .game-tab .g-desc {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .game-tab.active {
+      background: linear-gradient(145deg, #ffca28, #f5a623);
+      border-color: #d84315;
+      color: #3e1f00;
+      box-shadow: 0 8px 18px rgba(245, 166, 35, 0.35);
+    }
+
+    .game-tab.active .g-desc {
+      color: #5c3200;
+    }
+
+    .game-pane {
+      display: none;
+    }
+
+    .game-pane.active {
+      display: block;
+    }
+
+    /* Game 1: Listening Challenge */
+    .listen-hero {
+      background: linear-gradient(135deg, #fff6dd 0%, #ffe8b3 100%);
+      border: 3px solid #f5b942;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .big-play-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(145deg, #e53935, #c62828);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 #8e0000, 0 12px 24px rgba(198, 40, 40, 0.28);
+      transition: transform 0.14s ease;
+      min-height: 62px;
+    }
+
+    .big-play-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .big-play-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #8e0000;
+    }
+
+    .listen-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .quiz-card {
+      appearance: none;
+      border: 4px solid var(--border);
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 20px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      min-height: 200px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .quiz-card:hover:not(:disabled) {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-card .q-emoji {
+      font-size: 56px;
+      line-height: 1.05;
+    }
+
+    .quiz-card .q-ipa {
+      font-size: 0.84rem;
+      color: #8a5a00;
+      font-weight: 700;
+      background: #fff6dc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .quiz-card .q-en {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    .quiz-card .q-pinyin {
+      font-size: 0.82rem;
+      color: #3c6e47;
+      font-weight: 700;
+    }
+
+    .quiz-card .q-zh {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .quiz-card.correct {
+      background: #e8f5e9;
+      border-color: #2e7d32;
+      animation: bounceCelebrate 0.55s ease;
+      box-shadow: 0 0 0 5px rgba(46, 125, 50, 0.22);
+    }
+
+    .quiz-card.wrong {
+      background: #fff3e0;
+      border-color: #ef6c00;
+      animation: gentleWiggle 0.42s ease;
+    }
+
+    @keyframes bounceCelebrate {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08) rotate(-2deg); }
+      70% { transform: scale(1.05) rotate(2deg); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+      font-weight: 900;
+      min-height: 60px;
+      background: #fff9eb;
+      border: 2.5px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .feedback-banner.ok {
+      background: #e8f5e9;
+      border-color: #43a047;
+      color: #1b5e20;
+    }
+
+    .feedback-banner.try-again {
+      background: #fff3e0;
+      border-color: #fb8c00;
+      color: #b84a00;
+    }
+
+    .next-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(145deg, #2e7d32, #1b5e20);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 48px;
+      box-shadow: 0 4px 0 #0d3b10;
+    }
+
+    .next-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0d3b10;
+    }
+
+    /* Game 2: Transport Match */
+    .rescue-prompt {
+      background: linear-gradient(135deg, #ffebee 0%, #fff8e1 100%);
+      border: 3px solid #ef9a9a;
+      border-radius: 26px;
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .rescue-progress {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .rescue-scene-emoji {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .rescue-title {
+      margin: 0;
+      font-size: clamp(1.28rem, 3vw, 1.75rem);
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    .rescue-sub {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .transport-btn {
+      appearance: none;
+      border: 4px solid var(--border);
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      min-height: 156px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .transport-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .transport-btn .t-emoji {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .transport-btn .t-en {
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    .transport-btn .t-zh {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .transport-btn.correct {
+      background: #e8f5e9;
+      border-color: #2e7d32;
+      animation: bounceCelebrate 0.55s ease;
+    }
+
+    .transport-btn.wrong {
+      background: #fff3e0;
+      border-color: #ef6c00;
+      animation: gentleWiggle 0.42s ease;
+    }
+
+    /* Game 3: Role-Play Soundboard */
+    .soundboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .sb-btn {
+      appearance: none;
+      border: none;
+      border-radius: 26px;
+      padding: 22px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      color: #ffffff;
+      min-height: 168px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .sb-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-3px);
+    }
+
+    .sb-btn:active {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .sb-btn.color-red {
+      background: linear-gradient(145deg, #ef5350, #c62828);
+      box-shadow: 0 7px 0 #8e0000, 0 12px 22px rgba(198, 40, 40, 0.25);
+    }
+
+    .sb-btn.color-green {
+      background: linear-gradient(145deg, #43a047, #1b5e20);
+      box-shadow: 0 7px 0 #0d3b10, 0 12px 22px rgba(27, 94, 32, 0.25);
+    }
+
+    .sb-btn.color-gold {
+      background: linear-gradient(145deg, #ffca28, #ef8f00);
+      color: #3d2100;
+      box-shadow: 0 7px 0 #b86600, 0 12px 22px rgba(239, 143, 0, 0.28);
+    }
+
+    .sb-btn.color-berry {
+      background: linear-gradient(145deg, #d81b60, #9c1143);
+      box-shadow: 0 7px 0 #6a082b, 0 12px 22px rgba(156, 17, 67, 0.25);
+    }
+
+    .sb-btn.playing {
+      animation: sbPulse 0.6s ease;
+      outline: 4px solid #fff59d;
+    }
+
+    @keyframes sbPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.07); }
+      75% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .sb-btn .sb-emoji {
+      font-size: 50px;
+      line-height: 1;
+    }
+
+    .sb-btn .sb-zh {
+      font-size: 1.24rem;
+      font-weight: 900;
+    }
+
+    .sb-btn .sb-en {
+      font-size: 0.92rem;
+      font-weight: 800;
+      opacity: 0.94;
+    }
+
+    .sb-btn .sb-action {
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sb-btn.color-gold .sb-action {
+      background: rgba(61, 33, 0, 0.12);
+    }
+
+    /* Confetti burst */
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 1.5s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(560deg) scale(0.6); opacity: 0; }
+    }
+
+    /* Celebration Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 14, 6, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #fffdf6 0%, #fff3d1 100%);
+      border: 5px solid var(--gold);
+      border-radius: 32px;
+      padding: 28px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      animation: starPop 0.45s ease;
+    }
+
+    .modal-card .m-emoji {
+      font-size: 72px;
+      line-height: 1.05;
+    }
+
+    .modal-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--green);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      border: 2px solid var(--gold-bright);
+      z-index: 950;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      padding-top: 8px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .scene-grid,
+      .transport-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 10px 10px 56px;
+      }
+
+      .hero-header {
+        padding: 14px 14px 12px;
+      }
+
+      .brand-badge {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+      }
+
+      .main-tabs {
+        gap: 8px;
+      }
+
+      .tab-btn {
+        padding: 10px 6px;
+        min-height: 70px;
+        border-radius: 18px;
+      }
+
+      .tab-btn .tab-title {
+        font-size: 0.88rem;
+      }
+
+      .tab-btn .tab-sub {
+        display: none;
+      }
+
+      .listen-options {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-card {
+        min-height: 120px;
+        flex-direction: row;
+        text-align: left;
+        padding: 14px 16px;
+        justify-content: flex-start;
+      }
+
+      .quiz-card .q-emoji {
+        font-size: 46px;
+        flex-shrink: 0;
+      }
+
+      .quiz-card-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .game-switcher {
+        gap: 8px;
+      }
+
+      .game-tab .g-desc {
+        display: none;
+      }
+
+      .section-card {
+        padding: 14px;
+      }
+
+      .star-slot {
+        width: 26px;
+        height: 26px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Hero Header & Christmas Star Progress Bar -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="brand-block">
+          <div class="brand-badge" aria-hidden="true">🎅</div>
+          <div class="brand-text">
+            <h1>Kids Diana Show - 圣诞送礼大冒险</h1>
+            <p>Santa Delivers Christmas Gifts · 双语互动小课堂</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="pill-toggle" id="sfxToggleBtn" aria-pressed="true">
+            <span id="sfxIcon">🔔</span>
+            <span id="sfxLabel">音效开</span>
+          </button>
+          <button type="button" class="pill-toggle" id="snowToggleBtn" aria-pressed="true">
+            <span>❄️</span>
+            <span id="snowLabel">飘雪开</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="star-bar-wrap" aria-label="圣诞星星进度条">
+        <div class="star-bar-label">
+          <span>🎄</span>
+          <span>圣诞星星进度</span>
+        </div>
+        <div class="star-track" id="starTrack"></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="star-score-pill">⭐ <span id="starCountText">0</span> / 10</span>
+          <button type="button" class="star-reset-btn" id="resetStarsBtn" title="重新收集星星">重置</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Module Navigation -->
+    <nav class="main-tabs" aria-label="学习模块切换">
+      <button type="button" class="tab-btn active" data-tab="video">
+        <span class="tab-emoji">🎬</span>
+        <span class="tab-title">看视频学英语</span>
+        <span class="tab-sub">Watch &amp; Learn</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="cards">
+        <span class="tab-emoji">🃏</span>
+        <span class="tab-title">双语单词卡</span>
+        <span class="tab-sub">10 单词 + 12 句子</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="games">
+        <span class="tab-emoji">🎮</span>
+        <span class="tab-title">圣诞闯关游戏</span>
+        <span class="tab-sub">3 个趣味小游戏</span>
+      </button>
+    </nav>
+
+    <!-- Module 1: Video Sync Learning -->
+    <section class="panel active" id="panel-video">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>🎥 跟着故事跳片段学句子</h2>
+          <span class="section-hint">点击下方 4 个场景按钮跳转视频</span>
+        </div>
+
+        <div class="video-frame-wrap">
+          <iframe
+            id="ytPlayer"
+            src="https://www.youtube.com/embed/02ltL9fornU?start=0&rel=0&enablejsapi=1"
+            title="Kids Diana Show - Santa Delivers Christmas Gifts"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="video-fallback-bar">
+          <span>💡 如果视频暂时无法播放，可点击右侧按钮在 YouTube 打开观看：</span>
+          <a
+            id="ytExternalLink"
+            class="yt-link-btn"
+            href="https://www.youtube.com/watch?v=02ltL9fornU&t=0s"
+            target="_blank"
+            rel="noopener noreferrer"
+          >↗ 打开 YouTube 原视频</a>
+        </div>
+
+        <div class="scene-grid" id="sceneGrid"></div>
+
+        <div class="scene-phrases-box">
+          <h3 class="scene-phrases-title" id="syncPhrasesTitle">✨ 当前场景重点句子</h3>
+          <div class="sync-phrase-list" id="syncPhraseList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: Bilingual Cards -->
+    <section class="panel" id="panel-cards">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>🃏 双语点读卡（音标 + 拼音）</h2>
+          <span class="section-hint">点卡片连读英中 · 也可单独点 EN / 中</span>
+        </div>
+
+        <div class="filter-row" id="cardFilterRow">
+          <button type="button" class="filter-pill active" data-filter="all">🎁 全部展示 (22)</button>
+          <button type="button" class="filter-pill" data-filter="words">⭐ 核心单词 (10)</button>
+          <button type="button" class="filter-pill" data-filter="phrases">💬 常用句子 (12)</button>
+        </div>
+
+        <div id="wordsSection">
+          <div class="cards-group-label">⭐ 10 个核心单词 Core Words</div>
+          <div class="bilingual-grid" id="wordsGrid"></div>
+        </div>
+
+        <div id="phrasesSection">
+          <div class="cards-group-label phrases-label">💬 12 句圣诞必学句子 Key Phrases</div>
+          <div class="bilingual-grid phrase-grid" id="phrasesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Interactive Games -->
+    <section class="panel" id="panel-games">
+      <div class="game-switcher">
+        <button type="button" class="game-tab active" data-game="listen">
+          <span class="g-icon">🎧</span>
+          <span class="g-name">听音找礼物</span>
+          <span class="g-desc">Listening Challenge</span>
+        </button>
+        <button type="button" class="game-tab" data-game="transport">
+          <span class="g-icon">🚚</span>
+          <span class="g-name">交通工具大救援</span>
+          <span class="g-desc">Transport Match</span>
+        </button>
+        <button type="button" class="game-tab" data-game="soundboard">
+          <span class="g-icon">🎤</span>
+          <span class="g-name">圣诞快递员点读台</span>
+          <span class="g-desc">Role-Play Soundboard</span>
+        </button>
+      </div>
+
+      <!-- Game 1: Listening Challenge -->
+      <div class="section-card game-pane active" id="game-listen">
+        <div class="section-head">
+          <h2>🎧 听音找礼物</h2>
+          <div class="filter-row" style="margin:0;">
+            <button type="button" class="filter-pill active" data-qmode="all">混合</button>
+            <button type="button" class="filter-pill" data-qmode="words">单词</button>
+            <button type="button" class="filter-pill" data-qmode="phrases">句子</button>
+          </div>
+        </div>
+
+        <div class="listen-hero">
+          <div style="font-size:0.98rem;font-weight:800;color:#7a4b00;margin-bottom:10px;">
+            仔细听英文发音，找出对应的圣诞卡片吧！
+          </div>
+          <button type="button" class="big-play-btn" id="listenReplayBtn">
+            <span>🔊</span>
+            <span>再听一遍英文</span>
+          </button>
+        </div>
+
+        <div class="listen-options" id="listenOptions"></div>
+
+        <div class="feedback-banner" id="listenFeedback">
+          <span id="listenFeedbackText">点上面的大红按钮听声音，再选一张卡片哦！</span>
+          <button type="button" class="next-btn" id="listenNextBtn" style="display:none;">下一题 ➡</button>
+        </div>
+      </div>
+
+      <!-- Game 2: Transport Match -->
+      <div class="section-card game-pane" id="game-transport">
+        <div class="section-head">
+          <h2>🚚 交通工具大救援</h2>
+          <span class="section-hint">帮圣诞老人选出对应的座驾！</span>
+        </div>
+
+        <div class="rescue-prompt" id="rescuePromptBox">
+          <span class="rescue-progress" id="rescueRoundLabel">第 1 / 5 关</span>
+          <div class="rescue-scene-emoji" id="rescueEmoji">🎁💨</div>
+          <h3 class="rescue-title" id="rescueTitle">礼物全甩飞了！</h3>
+          <p class="rescue-sub" id="rescueSub">哪辆车在故事里出了这个小状况？快点一点！</p>
+        </div>
+
+        <div class="transport-grid" id="transportGrid"></div>
+
+        <div class="feedback-banner" id="rescueFeedback">
+          <span id="rescueFeedbackText">选一辆车来揭晓故事结果吧！</span>
+          <button type="button" class="next-btn" id="rescueNextBtn" style="display:none;">下一关 ➡</button>
+        </div>
+      </div>
+
+      <!-- Game 3: Role-Play Soundboard -->
+      <div class="section-card game-pane" id="game-soundboard">
+        <div class="section-head">
+          <h2>🎤 圣诞快递员点读台</h2>
+          <span class="section-hint">按一下大按钮，一起大声说出来！</span>
+        </div>
+        <div class="soundboard-grid" id="soundboardGrid"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      🎄 Merry Christmas! · Kids Diana Show 圣诞双语启蒙互动页 · 纯前端零构建版本
+    </footer>
+  </div>
+
+  <!-- 10-Star Celebration Modal -->
+  <div class="modal-overlay" id="celebrateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="m-emoji">🏆🎄🎅</div>
+      <h3 id="modalTitle">太棒啦！集满 10 颗圣诞星！</h3>
+      <p>Merry Christmas! 你已经是超级厉害的圣诞小快递员啦！要不要继续挑战或者重新收集星星？</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="next-btn" id="modalCloseBtn">继续玩耍 ✨</button>
+        <button type="button" class="filter-pill" id="modalRestartBtn" style="background:#fff;border-color:#d32f2f;color:#c62828;">重新集星 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========= 1. Exact Curriculum Data (Verbatim) ========= */
+      const CORE_WORDS = [
+        { id: "w-santa", emoji: "🎅", en: "Santa", ipa: "/ˈsæntə/", zh: "圣诞老人", pinyin: "shèng dàn lǎo rén", ruby: [["圣","shèng"],["诞","dàn"],["老","lǎo"],["人","rén"]] },
+        { id: "w-reindeer", emoji: "🦌", en: "Reindeer", ipa: "/ˈreɪndɪər/", zh: "驯鹿", pinyin: "xùn lù", ruby: [["驯","xùn"],["鹿","lù"]] },
+        { id: "w-present", emoji: "🎁", en: "Present", ipa: "/ˈpreznt/", zh: "礼物", pinyin: "lǐ wù", ruby: [["礼","lǐ"],["物","wù"]] },
+        { id: "w-sleigh", emoji: "🛷", en: "Sleigh", ipa: "/sleɪ/", zh: "雪橇", pinyin: "xuě qiāo", ruby: [["雪","xuě"],["橇","qiāo"]] },
+        { id: "w-truck", emoji: "🚚", en: "Truck", ipa: "/trʌk/", zh: "卡车", pinyin: "kǎ chē", ruby: [["卡","kǎ"],["车","chē"]] },
+        { id: "w-bike", emoji: "🏍️", en: "Bike", ipa: "/baɪk/", zh: "摩托车", pinyin: "mó tuō chē", ruby: [["摩","mó"],["托","tuō"],["车","chē"]] },
+        { id: "w-ice", emoji: "🧊", en: "Ice", ipa: "/aɪs/", zh: "冰块", pinyin: "bīng kuài", ruby: [["冰","bīng"],["块","kuài"]] },
+        { id: "w-doll", emoji: "🧸", en: "Doll", ipa: "/dɒl/", zh: "洋娃娃", pinyin: "yáng wá wa", ruby: [["洋","yáng"],["娃","wá"],["娃","wa"]] },
+        { id: "w-driver", emoji: "🧑‍✈️", en: "Driver", ipa: "/ˈdraɪvər/", zh: "司机", pinyin: "sī jī", ruby: [["司","sī"],["机","jī"]] },
+        { id: "w-officer", emoji: "👮", en: "Officer", ipa: "/ˈɒfɪsər/", zh: "警官", pinyin: "jǐng guān", ruby: [["警","jǐng"],["官","guān"]] }
+      ];
+
+      const KEY_PHRASES = [
+        { id: "p-1", emoji: "🎄", en: "Merry Christmas!", ipa: "/ˈmeri ˈkrɪsməs/", zh: "圣诞快乐！", pinyin: "shèng dàn kuài lè", scene: 0 },
+        { id: "p-2", emoji: "🦌", en: "Let's go, reindeer!", ipa: "/lets ɡəʊ ˈreɪndɪər/", zh: "出发吧，驯鹿！", pinyin: "chū fā ba xùn lù", scene: 0 },
+        { id: "p-3", emoji: "💡", en: "I got an idea!", ipa: "/aɪ ɡɒt ən aɪˈdɪə/", zh: "我有个主意！", pinyin: "wǒ yǒu ɡè zhǔ yi", scene: 0 },
+        { id: "p-4", emoji: "📦", en: "Let's load up the presents.", ipa: "/lets ləʊd ʌp ðə ˈpreznts/", zh: "我们把礼物装上车吧。", pinyin: "wǒ men bǎ lǐ wù zhuāng shàng chē ba", scene: 1 },
+        { id: "p-5", emoji: "👋", en: "See you later! Stay safe!", ipa: "/siː juː ˈleɪtər steɪ seɪf/", zh: "回头见！注意安全！", pinyin: "huí tóu jiàn zhù yì ān quán", scene: 1 },
+        { id: "p-6", emoji: "🚪", en: "Christmas delivery!", ipa: "/ˈkrɪsməs dɪˈlɪvəri/", zh: "圣诞快递到！", pinyin: "shèng dàn kuài dì dào", scene: 1 },
+        { id: "p-7", emoji: "🛡️", en: "Safety first!", ipa: "/ˈseɪfti fɜːst/", zh: "安全第一！", pinyin: "ān quán dì yī", scene: 2 },
+        { id: "p-8", emoji: "🔒", en: "Always buckle up!", ipa: "/ˈɔːlweɪz ˈbʌkl ʌp/", zh: "一定要系好安全带！", pinyin: "yí dìng yào jì hǎo ān quán dài", scene: 2 },
+        { id: "p-9", emoji: "😢", en: "Oh no, the doll is broken!", ipa: "/əʊ nəʊ ðə dɒl ɪz ˈbrəʊkən/", zh: "糟糕，洋娃娃摔坏了！", pinyin: "zāo ɡāo yáng wá wa shuāi huài le", scene: 2 },
+        { id: "p-10", emoji: "🧊", en: "What is it? Ice?!", ipa: "/wɒt ɪz ɪt aɪs/", zh: "这是什么？冰块？！", pinyin: "zhè shì shén me bīng kuài", scene: 1 },
+        { id: "p-11", emoji: "😅", en: "My bad, it happens.", ipa: "/maɪ bæd ɪt ˈhæpənz/", zh: "我的错，难免的嘛。", pinyin: "wǒ de cuò nán miǎn de ma", scene: 2 },
+        { id: "p-12", emoji: "🛷", en: "I missed you so much, my sleigh!", ipa: "/aɪ mɪst juː səʊ mʌtʃ maɪ sleɪ/", zh: "我太想你了，我的雪橇！", pinyin: "wǒ tài xiǎng nǐ le wǒ de xuě qiāo", scene: 3 }
+      ];
+
+      const VIDEO_SCENES = [
+        { id: 0, title: "选座驾", en: "Choose a Transport", timeLabel: "00:00", start: 0, emoji: "🦌", phraseIds: ["p-1", "p-2", "p-3"] },
+        { id: 1, title: "大卡车送礼", en: "The Truck Delivery", timeLabel: "01:15", start: 75, emoji: "🚚", phraseIds: ["p-4", "p-5", "p-6", "p-10"] },
+        { id: 2, title: "摩托与敞篷车", en: "Bike & Convertible", timeLabel: "02:25", start: 145, emoji: "🏍️", phraseIds: ["p-7", "p-8", "p-9", "p-11"] },
+        { id: 3, title: "回归雪橇", en: "Back to Sleigh", timeLabel: "05:30", start: 330, emoji: "🛷", phraseIds: ["p-12", "p-1", "p-2"] }
+      ];
+
+      const TRANSPORTS = [
+        { id: "truck", emoji: "🚚", en: "Truck", zh: "卡车" },
+        { id: "bike", emoji: "🏍️", en: "Bike", zh: "摩托车" },
+        { id: "convertible", emoji: "🚗", en: "Convertible", zh: "敞篷车" },
+        { id: "sleigh", emoji: "🛷", en: "Sleigh", zh: "雪橇" }
+      ];
+
+      const RESCUE_ROUNDS = [
+        {
+          emoji: "🎁💨",
+          title: "礼物全甩飞了！",
+          sub: "路上好颠簸，快找找是哪辆车让礼物飞光光？",
+          answer: "bike",
+          okText: "答对啦！摩托车太颠啦，礼物全甩飞了！",
+          speakEn: "Oh no, the bike is too bumpy!",
+          speakZh: "答对啦，摩托车太颠了，礼物全甩飞了！"
+        },
+        {
+          emoji: "🧸💔",
+          title: "洋娃娃摔坏了！",
+          sub: "“Oh no, the doll is broken!” 哪辆车摔坏了娃娃？",
+          answer: "convertible",
+          okText: "答对啦！敞篷车没关稳，洋娃娃摔坏啦！",
+          speakEn: "Oh no, the doll is broken!",
+          speakZh: "答对啦，敞篷车里洋娃娃摔坏啦！"
+        },
+        {
+          emoji: "🧊❄️",
+          title: "礼物冻成冰块了！",
+          sub: "“What is it? Ice?!” 哪辆大车把礼物冻成冰？",
+          answer: "truck",
+          okText: "答对啦！大冷库卡车把礼物冻成冰块啦！",
+          speakEn: "What is it? Ice?!",
+          speakZh: "答对啦，卡车把礼物冻成冰块啦！"
+        },
+        {
+          emoji: "👮🚨",
+          title: "超速被抓了！",
+          sub: "警官叔叔拦下来啦！“Safety first!” 是哪辆车开太快？",
+          answer: "convertible",
+          okText: "答对啦！敞篷车开太快被警官拦下，记得安全第一哦！",
+          speakEn: "Safety first! Always buckle up!",
+          speakZh: "答对啦，安全第一，一定要系好安全带！"
+        },
+        {
+          emoji: "🎅✨",
+          title: "安全送完所有礼物！",
+          sub: "终于找回最棒的座驾，开心地喊出 Merry Christmas!",
+          answer: "sleigh",
+          okText: "太棒啦！还是驯鹿雪橇最稳当，Merry Christmas!",
+          speakEn: "I missed you so much, my sleigh!",
+          speakZh: "太棒啦，我太想你了，我的雪橇！"
+        }
+      ];
+
+      const SOUNDBOARD_ITEMS = [
+        { emoji: "🔒", zh: "系好安全带", en: "Always buckle up!", action: "咔哒！扣好了", color: "color-green", sfx: "chime" },
+        { emoji: "📦", zh: "装上礼物", en: "Let's load up the presents.", action: "嘿咻！装满啦", color: "color-red", sfx: "chime" },
+        { emoji: "🚪", zh: "敲门送礼", en: "Christmas delivery!", action: "咚咚咚！快递到", color: "color-gold", sfx: "fanfare" },
+        { emoji: "🦌", zh: "出发吧，驯鹿", en: "Let's go, reindeer!", action: "叮叮当！起飞", color: "color-berry", sfx: "fanfare" },
+        { emoji: "🎄", zh: "圣诞快乐", en: "Merry Christmas!", action: "送出满满祝福", color: "color-red", sfx: "fanfare" },
+        { emoji: "🛡️", zh: "安全第一", en: "Safety first!", action: "做个乖宝宝", color: "color-green", sfx: "chime" },
+        { emoji: "💡", zh: "我有个主意", en: "I got an idea!", action: "叮！好主意", color: "color-gold", sfx: "chime" },
+        { emoji: "🛷", zh: "太想雪橇了", en: "I missed you so much, my sleigh!", action: "抱抱雪橇", color: "color-berry", sfx: "fanfare" }
+      ];
+
+      const MAX_STARS = 10;
+
+      /* ========= 2. App State ========= */
+      let state = {
+        stars: 0,
+        celebratedAt10: false,
+        sfxEnabled: true,
+        snowEnabled: true,
+        activeTab: "video",
+        activeSceneId: 0,
+        cardFilter: "all",
+        activeGame: "listen",
+        listenMode: "all",
+        listenTarget: null,
+        listenChoices: [],
+        listenAnswered: false,
+        rescueIndex: 0,
+        rescueAnswered: false
+      };
+
+      try {
+        const saved = localStorage.getItem("diana_xmas_stars_v1");
+        if (saved !== null) {
+          const parsed = parseInt(saved, 10);
+          if (!Number.isNaN(parsed) && parsed >= 0) {
+            state.stars = Math.min(parsed, 999);
+            if (state.stars >= MAX_STARS) state.celebratedAt10 = true;
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      /* ========= 3. Web Audio API Synthesized SFX ========= */
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, startOffset, duration, type, volume) {
+        const ctx = ensureAudioCtx();
+        if (!ctx || !state.sfxEnabled) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffset);
+        gain.gain.exponentialRampToValueAtTime(volume || 0.14, ctx.currentTime + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + startOffset);
+        osc.stop(ctx.currentTime + startOffset + duration + 0.03);
+      }
+
+      function playChime() {
+        playTone(523.25, 0, 0.22, "triangle", 0.16);
+        playTone(659.25, 0.09, 0.24, "triangle", 0.16);
+        playTone(783.99, 0.18, 0.34, "sine", 0.18);
+      }
+
+      function playFanfare() {
+        playTone(523.25, 0, 0.14, "triangle", 0.16);
+        playTone(659.25, 0.11, 0.14, "triangle", 0.16);
+        playTone(783.99, 0.22, 0.14, "triangle", 0.16);
+        playTone(1046.5, 0.34, 0.48, "sine", 0.20);
+        playTone(783.99, 0.34, 0.42, "triangle", 0.11);
+      }
+
+      function playBoop() {
+        playTone(260, 0, 0.14, "sine", 0.14);
+        playTone(210, 0.11, 0.22, "sine", 0.12);
+      }
+
+      function playBellTap() {
+        playTone(1174.66, 0, 0.12, "sine", 0.08);
+      }
+
+      /* ========= 4. Web Speech API (EN + ZH) ========= */
+      let cachedVoices = [];
+
+      function refreshVoices() {
+        if (!("speechSynthesis" in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+
+      if ("speechSynthesis" in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function pickVoice(langPrefix) {
+        const lower = langPrefix.toLowerCase();
+        const exact = cachedVoices.find(function (v) { return v.lang && v.lang.toLowerCase() === lower; });
+        if (exact) return exact;
+        const partial = cachedVoices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(lower.slice(0, 2)); });
+        return partial || null;
+      }
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function speakSingle(text, lang, rate, onEnd) {
+        if (!("speechSynthesis" in window)) {
+          if (onEnd) onEnd();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = rate || (lang.startsWith("en") ? 0.9 : 0.92);
+        utter.pitch = 1.06;
+        const v = pickVoice(lang);
+        if (v) utter.voice = v;
+        utter.onend = function () { if (onEnd) onEnd(); };
+        utter.onerror = function () { if (onEnd) onEnd(); };
+        window.speechSynthesis.speak(utter);
+      }
+
+      function speakEN(text, onEnd) {
+        stopSpeech();
+        speakSingle(text, "en-US", 0.88, onEnd);
+      }
+
+      function speakZH(text, onEnd) {
+        stopSpeech();
+        speakSingle(text, "zh-CN", 0.94, onEnd);
+      }
+
+      function speakBilingual(enText, zhText, elToPulse) {
+        stopSpeech();
+        if (elToPulse) {
+          elToPulse.classList.remove("speaking", "playing");
+          void elToPulse.offsetWidth;
+          elToPulse.classList.add(elToPulse.classList.contains("sb-btn") ? "playing" : "speaking");
+        }
+        const clearPulse = function () {
+          if (elToPulse) elToPulse.classList.remove("speaking", "playing");
+        };
+        if (!("speechSynthesis" in window)) {
+          setTimeout(clearPulse, 600);
+          return;
+        }
+        speakSingle(enText, "en-US", 0.88, function () {
+          setTimeout(function () {
+            speakSingle(zhText, "zh-CN", 0.94, clearPulse);
+          }, 180);
+        });
+      }
+
+      /* ========= 5. Visual Helpers (Toast, Confetti, Snow, Stars) ========= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      function spawnConfetti(count) {
+        const colors = ["#d32f2f", "#2e7d32", "#ffc107", "#ff7043", "#fff176", "#ec407a"];
+        const total = count || 24;
+        const originX = window.innerWidth / 2;
+        const originY = Math.min(window.innerHeight * 0.38, 300);
+        for (let i = 0; i < total; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 70 + Math.random() * 220;
+          const dx = Math.cos(angle) * dist + "px";
+          const dy = (Math.sin(angle) * dist + 140) + "px";
+          piece.style.left = originX + "px";
+          piece.style.top = originY + "px";
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty("--dx", dx);
+          piece.style.setProperty("--dy", dy);
+          document.body.appendChild(piece);
+          setTimeout(function () { piece.remove(); }, 1550);
+        }
+      }
+
+      function initSnow() {
+        const layer = document.getElementById("snowLayer");
+        const glyphs = ["❄", "❅", "✦", "•"];
+        for (let i = 0; i < 20; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          flake.textContent = glyphs[i % glyphs.length];
+          flake.style.left = (Math.random() * 100) + "%";
+          flake.style.fontSize = (12 + Math.random() * 14) + "px";
+          flake.style.animationDuration = (9 + Math.random() * 11) + "s";
+          flake.style.animationDelay = (-Math.random() * 14) + "s";
+          layer.appendChild(flake);
+        }
+      }
+
+      function renderStars() {
+        const track = document.getElementById("starTrack");
+        const countEl = document.getElementById("starCountText");
+        const litCount = Math.min(state.stars, MAX_STARS);
+        countEl.textContent = String(state.stars);
+        let html = "";
+        for (let i = 0; i < MAX_STARS; i++) {
+          html += '<span class="star-slot' + (i < litCount ? " lit" : "") + '" aria-hidden="true">⭐</span>';
+        }
+        track.innerHTML = html;
+      }
+
+      function awardStar(reason) {
+        state.stars += 1;
+        try { localStorage.setItem("diana_xmas_stars_v1", String(state.stars)); } catch (e) {}
+        renderStars();
+        if (reason) showToast("⭐ +1 圣诞星！" + reason);
+        if (state.stars === MAX_STARS && !state.celebratedAt10) {
+          state.celebratedAt10 = true;
+          playFanfare();
+          spawnConfetti(42);
+          setTimeout(function () {
+            document.getElementById("celebrateModal").classList.add("open");
+          }, 350);
+        }
+      }
+
+      function resetStars() {
+        state.stars = 0;
+        state.celebratedAt10 = false;
+        try { localStorage.setItem("diana_xmas_stars_v1", "0"); } catch (e) {}
+        renderStars();
+        showToast("🔄 星星已重置，重新出发收集吧！");
+      }
+
+      /* ========= 6. Card HTML Builder (Ruby / IPA / Pinyin) ========= */
+      function buildRubyZh(item) {
+        if (item.ruby && item.ruby.length) {
+          const inner = item.ruby.map(function (pair) {
+            return pair[0] + "<rt>" + pair[1] + "</rt>";
+          }).join("");
+          return '<div class="zh-block"><ruby class="zh-ruby">' + inner + "</ruby></div>";
+        }
+        return (
+          '<div class="zh-block">' +
+          '<div class="pinyin-line">' + item.pinyin + "</div>" +
+          '<div class="zh-line">' + item.zh + "</div>" +
+          "</div>"
+        );
+      }
+
+      function createCardElement(item, isPhrase) {
+        const card = document.createElement("div");
+        card.className = "vocab-card" + (isPhrase ? " phrase-card" : "");
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        if (isPhrase) {
+          card.innerHTML =
+            '<div class="phrase-top">' +
+              '<div class="card-emoji-badge" aria-hidden="true">' + item.emoji + "</div>" +
+              '<div class="ruby-stack">' +
+                '<span class="ipa-top">' + item.ipa + "</span>" +
+                '<span class="en-main">' + item.en + "</span>" +
+              "</div>" +
+            "</div>" +
+            buildRubyZh(item) +
+            '<div class="card-audio-btns">' +
+              '<button type="button" class="spk-btn en" data-role="en">🔊 EN 英文</button>' +
+              '<button type="button" class="spk-btn zh" data-role="zh">🔊 中 中文</button>' +
+            "</div>";
+        } else {
+          card.innerHTML =
+            '<div class="card-emoji-badge" aria-hidden="true">' + item.emoji + "</div>" +
+            '<div class="ruby-stack">' +
+              '<span class="ipa-top">' + item.ipa + "</span>" +
+              '<span class="en-main">' + item.en + "</span>" +
+            "</div>" +
+            buildRubyZh(item) +
+            '<div class="card-audio-btns">' +
+              '<button type="button" class="spk-btn en" data-role="en">🔊 EN</button>' +
+              '<button type="button" class="spk-btn zh" data-role="zh">🔊 中</button>' +
+            "</div>";
+        }
+
+        const enBtn = card.querySelector('[data-role="en"]');
+        const zhBtn = card.querySelector('[data-role="zh"]');
+
+        enBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          playBellTap();
+          speakEN(item.en);
+          card.classList.add("speaking");
+          setTimeout(function () { card.classList.remove("speaking"); }, 950);
+        });
+
+        zhBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          playBellTap();
+          speakZH(item.zh);
+          card.classList.add("speaking");
+          setTimeout(function () { card.classList.remove("speaking"); }, 950);
+        });
+
+        card.addEventListener("click", function () {
+          playBellTap();
+          speakBilingual(item.en, item.zh, card);
+        });
+
+        card.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            card.click();
+          }
+        });
+
+        return card;
+      }
+
+      /* ========= 7. Module 1: Video Sync Learning ========= */
+      function renderScenes() {
+        const grid = document.getElementById("sceneGrid");
+        grid.innerHTML = "";
+        VIDEO_SCENES.forEach(function (scene) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scene-btn" + (state.activeSceneId === scene.id ? " active" : "");
+          btn.innerHTML =
+            '<div class="scene-btn-top">' +
+              '<span class="scene-emoji">' + scene.emoji + "</span>" +
+              '<span class="scene-time">' + scene.timeLabel + "</span>" +
+            "</div>" +
+            '<div class="scene-name">' + scene.title + "</div>" +
+            '<div class="scene-en">' + scene.en + "</div>";
+          btn.addEventListener("click", function () {
+            selectScene(scene.id, true);
+          });
+          grid.appendChild(btn);
+        });
+        renderSyncPhrases();
+      }
+
+      function selectScene(sceneId, shouldAutoplay) {
+        const scene = VIDEO_SCENES.find(function (s) { return s.id === sceneId; }) || VIDEO_SCENES[0];
+        state.activeSceneId = scene.id;
+        playBellTap();
+        const iframe = document.getElementById("ytPlayer");
+        const newSrc = "https://www.youtube.com/embed/02ltL9fornU?start=" + scene.start + (shouldAutoplay ? "&autoplay=1" : "") + "&rel=0&enablejsapi=1";
+        iframe.src = newSrc;
+        document.getElementById("ytExternalLink").href = "https://www.youtube.com/watch?v=02ltL9fornU&t=" + scene.start + "s";
+        renderScenes();
+        showToast("🎬 已跳转至：" + scene.title + " (" + scene.timeLabel + ")");
+      }
+
+      function renderSyncPhrases() {
+        const scene = VIDEO_SCENES.find(function (s) { return s.id === state.activeSceneId; }) || VIDEO_SCENES[0];
+        document.getElementById("syncPhrasesTitle").textContent = "✨ " + scene.emoji + " " + scene.title + " · 重点句子跟读";
+        const list = document.getElementById("syncPhraseList");
+        list.innerHTML = "";
+        scene.phraseIds.forEach(function (pid) {
+          const phrase = KEY_PHRASES.find(function (p) { return p.id === pid; });
+          if (phrase) list.appendChild(createCardElement(phrase, true));
+        });
+      }
+
+      /* ========= 8. Module 2: Bilingual Cards ========= */
+      function renderCardsModule() {
+        const wordsSection = document.getElementById("wordsSection");
+        const phrasesSection = document.getElementById("phrasesSection");
+        wordsSection.style.display = (state.cardFilter === "all" || state.cardFilter === "words") ? "block" : "none";
+        phrasesSection.style.display = (state.cardFilter === "all" || state.cardFilter === "phrases") ? "block" : "none";
+
+        const wg = document.getElementById("wordsGrid");
+        wg.innerHTML = "";
+        CORE_WORDS.forEach(function (w) { wg.appendChild(createCardElement(w, false)); });
+
+        const pg = document.getElementById("phrasesGrid");
+        pg.innerHTML = "";
+        KEY_PHRASES.forEach(function (p) { pg.appendChild(createCardElement(p, true)); });
+      }
+
+      /* ========= 9. Module 3 Game 1: Listening Challenge ========= */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getListenPool() {
+        if (state.listenMode === "words") return CORE_WORDS;
+        if (state.listenMode === "phrases") return KEY_PHRASES;
+        return CORE_WORDS.concat(KEY_PHRASES);
+      }
+
+      function setupListenRound(autoSpeak) {
+        const pool = getListenPool();
+        const shuffled = shuffle(pool);
+        const target = shuffled[0];
+        const choices = shuffle([target, shuffled[1], shuffled[2]]);
+        state.listenTarget = target;
+        state.listenChoices = choices;
+        state.listenAnswered = false;
+
+        const container = document.getElementById("listenOptions");
+        container.innerHTML = "";
+        choices.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-card";
+          btn.innerHTML =
+            '<span class="q-emoji">' + item.emoji + "</span>" +
+            '<div class="quiz-card-text">' +
+              '<span class="q-ipa">' + item.ipa + "</span>" +
+              '<span class="q-en">' + item.en + "</span>" +
+              '<span class="q-pinyin">' + item.pinyin + "</span>" +
+              '<span class="q-zh">' + item.zh + "</span>" +
+            "</div>";
+          btn.addEventListener("click", function () {
+            handleListenChoice(btn, item);
+          });
+          container.appendChild(btn);
+        });
+
+        const fb = document.getElementById("listenFeedback");
+        fb.className = "feedback-banner";
+        document.getElementById("listenFeedbackText").textContent = "仔细听英文发音，选出正确的圣诞卡片吧！";
+        document.getElementById("listenNextBtn").style.display = "none";
+
+        if (autoSpeak) {
+          setTimeout(function () {
+            speakEN(target.en);
+          }, 260);
+        }
+      }
+
+      function handleListenChoice(btnEl, item) {
+        if (state.listenAnswered) return;
+        const fb = document.getElementById("listenFeedback");
+        const fbText = document.getElementById("listenFeedbackText");
+        if (item.id === state.listenTarget.id) {
+          state.listenAnswered = true;
+          btnEl.classList.add("correct");
+          playChime();
+          spawnConfetti(22);
+          awardStar("听音找对啦！");
+          fb.className = "feedback-banner ok";
+          fbText.textContent = "🎉 太棒啦！就是 " + item.en + "（" + item.zh + "）！";
+          document.getElementById("listenNextBtn").style.display = "inline-flex";
+          document.querySelectorAll("#listenOptions .quiz-card").forEach(function (c) { c.disabled = true; });
+          speakBilingual(item.en, item.zh);
+        } else {
+          btnEl.classList.add("wrong");
+          playBoop();
+          fb.className = "feedback-banner try-again";
+          fbText.textContent = "💡 差一点点！再听一遍英文试试看吧～";
+          setTimeout(function () { btnEl.classList.remove("wrong"); }, 480);
+          speakEN(state.listenTarget.en);
+        }
+      }
+
+      /* ========= 10. Module 3 Game 2: Transport Match ========= */
+      function renderRescueRound() {
+        const round = RESCUE_ROUNDS[state.rescueIndex];
+        state.rescueAnswered = false;
+        document.getElementById("rescueRoundLabel").textContent = "第 " + (state.rescueIndex + 1) + " / " + RESCUE_ROUNDS.length + " 关";
+        document.getElementById("rescueEmoji").textContent = round.emoji;
+        document.getElementById("rescueTitle").textContent = round.title;
+        document.getElementById("rescueSub").textContent = round.sub;
+
+        const grid = document.getElementById("transportGrid");
+        grid.innerHTML = "";
+        TRANSPORTS.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "transport-btn";
+          btn.innerHTML =
+            '<span class="t-emoji">' + t.emoji + "</span>" +
+            '<span class="t-en">' + t.en + "</span>" +
+            '<span class="t-zh">' + t.zh + "</span>";
+          btn.addEventListener("click", function () {
+            handleRescueChoice(btn, t, round);
+          });
+          grid.appendChild(btn);
+        });
+
+        const fb = document.getElementById("rescueFeedback");
+        fb.className = "feedback-banner";
+        document.getElementById("rescueFeedbackText").textContent = "选一辆车来揭晓故事结果吧！";
+        const nextBtn = document.getElementById("rescueNextBtn");
+        nextBtn.style.display = "none";
+        nextBtn.textContent = (state.rescueIndex === RESCUE_ROUNDS.length - 1) ? "再玩一次 🔄" : "下一关 ➡";
+      }
+
+      function handleRescueChoice(btnEl, transport, round) {
+        if (state.rescueAnswered) return;
+        const fb = document.getElementById("rescueFeedback");
+        const fbText = document.getElementById("rescueFeedbackText");
+        if (transport.id === round.answer) {
+          state.rescueAnswered = true;
+          btnEl.classList.add("correct");
+          if (state.rescueIndex === RESCUE_ROUNDS.length - 1) {
+            playFanfare();
+            spawnConfetti(36);
+          } else {
+            playChime();
+            spawnConfetti(20);
+          }
+          awardStar("救援成功！");
+          fb.className = "feedback-banner ok";
+          fbText.textContent = "🌟 " + round.okText;
+          document.getElementById("rescueNextBtn").style.display = "inline-flex";
+          document.querySelectorAll("#transportGrid .transport-btn").forEach(function (b) { b.disabled = true; });
+          speakBilingual(round.speakEn, round.speakZh);
+        } else {
+          btnEl.classList.add("wrong");
+          playBoop();
+          fb.className = "feedback-banner try-again";
+          fbText.textContent = "🤔 不是 " + transport.zh + " 哦，再想一想故事里发生了什么？";
+          setTimeout(function () { btnEl.classList.remove("wrong"); }, 480);
+          speakZH("再试试看哦！");
+        }
+      }
+
+      /* ========= 11. Module 3 Game 3: Role-Play Soundboard ========= */
+      function renderSoundboard() {
+        const grid = document.getElementById("soundboardGrid");
+        grid.innerHTML = "";
+        SOUNDBOARD_ITEMS.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sb-btn " + item.color;
+          btn.innerHTML =
+            '<span class="sb-emoji">' + item.emoji + "</span>" +
+            '<span class="sb-zh">' + item.zh + "</span>" +
+            '<span class="sb-en">' + item.en + "</span>" +
+            '<span class="sb-action">' + item.action + "</span>";
+          btn.addEventListener("click", function () {
+            if (item.sfx === "fanfare") {
+              playFanfare();
+              spawnConfetti(18);
+            } else {
+              playChime();
+              spawnConfetti(12);
+            }
+            speakBilingual(item.en, item.zh, btn);
+            awardStar(item.zh + "！");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ========= 12. Wire Up Events & Init ========= */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        playBellTap();
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".panel").forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+        if (tabName === "games" && state.activeGame === "listen" && !state.listenTarget) {
+          setupListenRound(true);
+        }
+      }
+
+      function switchGame(gameName) {
+        state.activeGame = gameName;
+        playBellTap();
+        document.querySelectorAll(".game-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.game === gameName);
+        });
+        document.querySelectorAll(".game-pane").forEach(function (pane) {
+          pane.classList.toggle("active", pane.id === "game-" + gameName);
+        });
+        if (gameName === "listen") {
+          setupListenRound(true);
+        } else if (gameName === "transport") {
+          renderRescueRound();
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchTab(btn.dataset.tab); });
+      });
+
+      document.querySelectorAll(".game-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchGame(btn.dataset.game); });
+      });
+
+      document.querySelectorAll("#cardFilterRow .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          playBellTap();
+          state.cardFilter = pill.dataset.filter;
+          document.querySelectorAll("#cardFilterRow .filter-pill").forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          renderCardsModule();
+        });
+      });
+
+      document.querySelectorAll('[data-qmode]').forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          playBellTap();
+          state.listenMode = pill.dataset.qmode;
+          document.querySelectorAll('[data-qmode]').forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          setupListenRound(true);
+        });
+      });
+
+      document.getElementById("listenReplayBtn").addEventListener("click", function () {
+        playBellTap();
+        if (state.listenTarget) speakEN(state.listenTarget.en);
+      });
+
+      document.getElementById("listenNextBtn").addEventListener("click", function () {
+        playBellTap();
+        setupListenRound(true);
+      });
+
+      document.getElementById("rescueNextBtn").addEventListener("click", function () {
+        playBellTap();
+        state.rescueIndex = (state.rescueIndex + 1) % RESCUE_ROUNDS.length;
+        renderRescueRound();
+      });
+
+      document.getElementById("sfxToggleBtn").addEventListener("click", function () {
+        state.sfxEnabled = !state.sfxEnabled;
+        this.classList.toggle("off", !state.sfxEnabled);
+        this.setAttribute("aria-pressed", String(state.sfxEnabled));
+        document.getElementById("sfxIcon").textContent = state.sfxEnabled ? "🔔" : "🔕";
+        document.getElementById("sfxLabel").textContent = state.sfxEnabled ? "音效开" : "音效关";
+        if (state.sfxEnabled) playBellTap();
+      });
+
+      document.getElementById("snowToggleBtn").addEventListener("click", function () {
+        state.snowEnabled = !state.snowEnabled;
+        this.classList.toggle("off", !state.snowEnabled);
+        this.setAttribute("aria-pressed", String(state.snowEnabled));
+        document.getElementById("snowLabel").textContent = state.snowEnabled ? "飘雪开" : "飘雪关";
+        document.getElementById("snowLayer").classList.toggle("paused", !state.snowEnabled);
+      });
+
+      document.getElementById("resetStarsBtn").addEventListener("click", resetStars);
+
+      document.getElementById("modalCloseBtn").addEventListener("click", function () {
+        document.getElementById("celebrateModal").classList.remove("open");
+      });
+
+      document.getElementById("modalRestartBtn").addEventListener("click", function () {
+        document.getElementById("celebrateModal").classList.remove("open");
+        resetStars();
+      });
+
+      // Boot app
+      initSnow();
+      renderStars();
+      renderScenes();
+      renderCardsModule();
+      setupListenRound(false);
+      renderRescueRound();
+      renderSoundboard();
+    })();
+  </script>
+</body>
+</html>
