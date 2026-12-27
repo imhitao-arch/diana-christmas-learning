@@ -1825,7 +1825,77 @@
         playTone(1174.66, 0, 0.12, "sine", 0.08);
       }
 
-      /* ========= 4. Web Speech API (EN + ZH) ========= */
+      /* ========= 4. Pre-generated British Child & Chinese Audio (with Web Speech fallback) ========= */
+      const AUDIO_MAP = {
+        "en": {
+                "Santa": "audio/en-santa-ee5ce69754.mp3",
+                "Reindeer": "audio/en-reindeer-26cbc8eb61.mp3",
+                "Present": "audio/en-present-4e9f7a31ee.mp3",
+                "Sleigh": "audio/en-sleigh-e39431664d.mp3",
+                "Truck": "audio/en-truck-5bfebf2e99.mp3",
+                "Bike": "audio/en-bike-3a12a2c6c5.mp3",
+                "Ice": "audio/en-ice-0a2af398fe.mp3",
+                "Doll": "audio/en-doll-f4228b5f08.mp3",
+                "Driver": "audio/en-driver-b5c7d8b545.mp3",
+                "Officer": "audio/en-officer-f58330ab22.mp3",
+                "Merry Christmas!": "audio/en-merry-christmas-767024003f.mp3",
+                "Let's go, reindeer!": "audio/en-let-s-go-reindeer-a7ce8cb831.mp3",
+                "I got an idea!": "audio/en-i-got-an-idea-1461fb421b.mp3",
+                "Let's load up the presents.": "audio/en-let-s-load-up-the-presen-f95d68aed9.mp3",
+                "See you later! Stay safe!": "audio/en-see-you-later-stay-safe-b67fa7ddeb.mp3",
+                "Christmas delivery!": "audio/en-christmas-delivery-a22ad08abc.mp3",
+                "Safety first!": "audio/en-safety-first-9595ea2ac0.mp3",
+                "Always buckle up!": "audio/en-always-buckle-up-bc718c5896.mp3",
+                "Oh no, the doll is broken!": "audio/en-oh-no-the-doll-is-broken-841d5f6186.mp3",
+                "What is it? Ice?!": "audio/en-what-is-it-ice-a7ff1b521f.mp3",
+                "My bad, it happens.": "audio/en-my-bad-it-happens-c6c52d9936.mp3",
+                "I missed you so much, my sleigh!": "audio/en-i-missed-you-so-much-my--67ae5f3c5f.mp3",
+                "Oh no, the bike is too bumpy!": "audio/en-oh-no-the-bike-is-too-bu-5920caeffb.mp3",
+                "Safety first! Always buckle up!": "audio/en-safety-first-always-buck-38f5108c57.mp3"
+        },
+        "zh": {
+                "圣诞老人": "audio/zh-cca399f0ac.mp3",
+                "驯鹿": "audio/zh-345c1f0aef.mp3",
+                "礼物": "audio/zh-82510965ce.mp3",
+                "雪橇": "audio/zh-c90cdf9c5b.mp3",
+                "卡车": "audio/zh-defa62ce22.mp3",
+                "摩托车": "audio/zh-5cea93616d.mp3",
+                "冰块": "audio/zh-de4ad1941b.mp3",
+                "洋娃娃": "audio/zh-45592d8d47.mp3",
+                "司机": "audio/zh-bfb3f16221.mp3",
+                "警官": "audio/zh-3396fa9206.mp3",
+                "圣诞快乐！": "audio/zh-ce17029f87.mp3",
+                "出发吧，驯鹿！": "audio/zh-013d886fb5.mp3",
+                "我有个主意！": "audio/zh-76987a8e74.mp3",
+                "我们把礼物装上车吧。": "audio/zh-3ebf35da9b.mp3",
+                "回头见！注意安全！": "audio/zh-40886ca7ac.mp3",
+                "圣诞快递到！": "audio/zh-5dabc95b8b.mp3",
+                "安全第一！": "audio/zh-cb89bc616c.mp3",
+                "一定要系好安全带！": "audio/zh-f2f6ca2bc6.mp3",
+                "糟糕，洋娃娃摔坏了！": "audio/zh-1ab4647b0c.mp3",
+                "这是什么？冰块？！": "audio/zh-7f2971fa40.mp3",
+                "我的错，难免的嘛。": "audio/zh-c427012d9d.mp3",
+                "我太想你了，我的雪橇！": "audio/zh-18127d6230.mp3",
+                "系好安全带": "audio/zh-b8dcebc529.mp3",
+                "装上礼物": "audio/zh-c463a2f25c.mp3",
+                "敲门送礼": "audio/zh-cd0c46f61d.mp3",
+                "出发吧，驯鹿": "audio/zh-355e3726b4.mp3",
+                "圣诞快乐": "audio/zh-d9c648ccd6.mp3",
+                "安全第一": "audio/zh-93c277ac22.mp3",
+                "我有个主意": "audio/zh-b07d8c5c27.mp3",
+                "太想雪橇了": "audio/zh-6b80470022.mp3",
+                "答对啦，摩托车太颠了，礼物全甩飞了！": "audio/zh-ed4f6c2207.mp3",
+                "答对啦，敞篷车里洋娃娃摔坏啦！": "audio/zh-c089d236ad.mp3",
+                "答对啦，卡车把礼物冻成冰块啦！": "audio/zh-7f975f3e73.mp3",
+                "答对啦，安全第一，一定要系好安全带！": "audio/zh-0565f4bb48.mp3",
+                "太棒啦，我太想你了，我的雪橇！": "audio/zh-68691b2447.mp3",
+                "再试试看哦！": "audio/zh-c47ca4cb1e.mp3"
+        }
+};
+      const audioCache = Object.create(null);
+      let activeAudio = null;
+      let speechSeq = 0;
+      let pendingTimer = null;
       let cachedVoices = [];
 
       function refreshVoices() {
@@ -1840,6 +1910,10 @@
 
       function pickVoice(langPrefix) {
         const lower = langPrefix.toLowerCase();
+        if (lower.startsWith("en")) {
+          const gbExact = cachedVoices.find(function (v) { return v.lang && v.lang.toLowerCase() === "en-gb"; });
+          if (gbExact) return gbExact;
+        }
         const exact = cachedVoices.find(function (v) { return v.lang && v.lang.toLowerCase() === lower; });
         if (exact) return exact;
         const partial = cachedVoices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(lower.slice(0, 2)); });
@@ -1847,39 +1921,102 @@
       }
 
       function stopSpeech() {
+        speechSeq += 1;
+        if (pendingTimer) {
+          clearTimeout(pendingTimer);
+          pendingTimer = null;
+        }
+        if (activeAudio) {
+          try {
+            activeAudio.onended = null;
+            activeAudio.onerror = null;
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+          } catch (e) {}
+          activeAudio = null;
+        }
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
       }
 
-      function speakSingle(text, lang, rate, onEnd) {
+      function getAudioSrc(text, lang) {
+        const bucket = lang.startsWith("en") ? AUDIO_MAP.en : AUDIO_MAP.zh;
+        return (bucket && bucket[text]) || null;
+      }
+
+      function speakFallback(text, lang, rate, seq, onEnd) {
+        if (seq !== speechSeq) return;
         if (!("speechSynthesis" in window)) {
           if (onEnd) onEnd();
           return;
         }
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang;
-        utter.rate = rate || (lang.startsWith("en") ? 0.9 : 0.92);
-        utter.pitch = 1.06;
-        const v = pickVoice(lang);
+        utter.lang = lang.startsWith("en") ? "en-GB" : lang;
+        utter.rate = rate || (lang.startsWith("en") ? 0.92 : 0.96);
+        utter.pitch = lang.startsWith("en") ? 1.24 : 1.18;
+        const v = pickVoice(utter.lang);
         if (v) utter.voice = v;
-        utter.onend = function () { if (onEnd) onEnd(); };
-        utter.onerror = function () { if (onEnd) onEnd(); };
+        utter.onend = function () { if (seq === speechSeq && onEnd) onEnd(); };
+        utter.onerror = function () { if (seq === speechSeq && onEnd) onEnd(); };
         window.speechSynthesis.speak(utter);
+      }
+
+      function speakSingle(text, lang, rate, onEnd, seqOverride) {
+        const seq = typeof seqOverride === "number" ? seqOverride : speechSeq;
+        const src = getAudioSrc(text, lang);
+        if (src) {
+          let audio = audioCache[src];
+          if (!audio) {
+            audio = new Audio(src);
+            audio.preload = "auto";
+            audioCache[src] = audio;
+          }
+          let finished = false;
+          const finish = function (useFallback) {
+            if (finished) return;
+            finished = true;
+            if (activeAudio === audio) activeAudio = null;
+            if (seq !== speechSeq) return;
+            if (useFallback) {
+              speakFallback(text, lang, rate, seq, onEnd);
+            } else if (onEnd) {
+              onEnd();
+            }
+          };
+          audio.onended = function () { finish(false); };
+          audio.onerror = function () { finish(true); };
+          try {
+            audio.currentTime = 0;
+            activeAudio = audio;
+            const p = audio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () { finish(true); });
+            }
+            return;
+          } catch (e) {
+            finish(true);
+            return;
+          }
+        }
+        speakFallback(text, lang, rate, seq, onEnd);
       }
 
       function speakEN(text, onEnd) {
         stopSpeech();
-        speakSingle(text, "en-US", 0.88, onEnd);
+        const seq = speechSeq;
+        speakSingle(text, "en-GB", 0.92, onEnd, seq);
       }
 
       function speakZH(text, onEnd) {
         stopSpeech();
-        speakSingle(text, "zh-CN", 0.94, onEnd);
+        const seq = speechSeq;
+        speakSingle(text, "zh-CN", 0.96, onEnd, seq);
       }
 
       function speakBilingual(enText, zhText, elToPulse) {
         stopSpeech();
+        const seq = speechSeq;
         if (elToPulse) {
           elToPulse.classList.remove("speaking", "playing");
           void elToPulse.offsetWidth;
@@ -1888,15 +2025,14 @@
         const clearPulse = function () {
           if (elToPulse) elToPulse.classList.remove("speaking", "playing");
         };
-        if (!("speechSynthesis" in window)) {
-          setTimeout(clearPulse, 600);
-          return;
-        }
-        speakSingle(enText, "en-US", 0.88, function () {
-          setTimeout(function () {
-            speakSingle(zhText, "zh-CN", 0.94, clearPulse);
+        speakSingle(enText, "en-GB", 0.92, function () {
+          if (seq !== speechSeq) return;
+          pendingTimer = setTimeout(function () {
+            pendingTimer = null;
+            if (seq !== speechSeq) return;
+            speakSingle(zhText, "zh-CN", 0.96, clearPulse, seq);
           }, 180);
-        });
+        }, seq);
       }
 
       /* ========= 5. Visual Helpers (Toast, Confetti, Snow, Stars) ========= */
